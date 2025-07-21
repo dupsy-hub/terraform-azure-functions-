@@ -27,7 +27,7 @@ variable "service_plan_name" {
 variable "sku_name" {
   description = "SKU for the App Service Plan"
   type        = string
-  default     = "Y1" 
+  default     = "Y1"
 }
 
 

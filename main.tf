@@ -34,9 +34,9 @@ resource "azurerm_linux_function_app" "this" {
 
   site_config {
     application_stack {
-      python_version         = var.runtime == "python"  ? var.runtime_version : null
-      node_version           = var.runtime == "node"    ? var.runtime_version : null
-      dotnet_version         = var.runtime == "dotnet"  ? var.runtime_version : null
+      python_version          = var.runtime == "python" ? var.runtime_version : null
+      node_version            = var.runtime == "node" ? var.runtime_version : null
+      dotnet_version          = var.runtime == "dotnet" ? var.runtime_version : null
       powershell_core_version = var.runtime == "powershell" ? var.runtime_version : null
     }
   }
@@ -59,8 +59,8 @@ resource "azurerm_windows_function_app" "this" {
 
   site_config {
     application_stack {
-      dotnet_version         = var.runtime == "dotnet"  ? var.runtime_version : null
-      node_version           = var.runtime == "node"    ? var.runtime_version : null
+      dotnet_version          = var.runtime == "dotnet" ? var.runtime_version : null
+      node_version            = var.runtime == "node" ? var.runtime_version : null
       powershell_core_version = var.runtime == "powershell" ? var.runtime_version : null
     }
   }
