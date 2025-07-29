@@ -54,6 +54,10 @@ resource "azurerm_linux_function_app" "this" {
     }
   }
 
+  identity {
+    type = "SystemAssigned"
+  }
+
   tags = var.tags
 }
 
@@ -88,6 +92,10 @@ resource "azurerm_windows_function_app" "this" {
       type  = connection_string.value.type
       value = connection_string.value.value
     }
+  }
+
+  identity {
+    type = "SystemAssigned"
   }
 
   tags = var.tags
