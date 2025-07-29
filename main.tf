@@ -12,7 +12,7 @@ resource "azurerm_service_plan" "this" {
 
 # Storage Account
 resource "azurerm_storage_account" "this" {
-  name                     = "${var.storage_account_name}${var.environment}"
+  name                     = "${var.storage_account_name}"
   resource_group_name      = var.resource_group_name
   location                 = var.location
   account_tier             = var.account_tier
