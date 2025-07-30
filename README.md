@@ -6,11 +6,10 @@ module "function_app" {
    resource_group_name      = "dev-rg"
    location                 = "westeurope"
    environment              = "dev"
+    service_plan_name        = "service-plan"
    function_app_name        = "myapp-func"
    storage_account_name     = "funcstoracc001"
-   service_plan_name        = "service-plan"
-   account_tier             = "Standard"
-   account_replication_type = "LRS"
+   storage_account_primary_access_key
    sku_name                 = "S1"
    os_type                  = "Linux"
    runtime                  = "node"
