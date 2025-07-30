@@ -24,6 +24,11 @@ variable "storage_account_name" {
   type        = string
 }
 
+variable "storage_account_primary_access_key" {
+  description = "stroage account access key"
+  type = string
+}
+
 variable "service_plan_name" {
   description = "Name of the App Service Plan"
   type        = string

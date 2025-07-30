@@ -10,15 +10,6 @@ resource "azurerm_service_plan" "this" {
   tags                = var.tags
 }
 
-# Storage Account
-resource "azurerm_storage_account" "this" {
-  name                     = "${var.storage_account_name}"
-  resource_group_name      = var.resource_group_name
-  location                 = var.location
-  account_tier             = var.account_tier
-  account_replication_type = var.account_replication_type
-  tags                     = var.tags
-}
 
 # Linux Function App
 resource "azurerm_linux_function_app" "this" {
@@ -27,8 +18,8 @@ resource "azurerm_linux_function_app" "this" {
   location                   = var.location
   resource_group_name        = var.resource_group_name
   service_plan_id            = azurerm_service_plan.this.id
-  storage_account_name       = azurerm_storage_account.this.name
-  storage_account_access_key = azurerm_storage_account.this.primary_access_key
+  storage_account_name       = var.storage_account_name
+  storage_account_access_key = var.storage_account_primary_access_key
 
   site_config {
     application_stack {
