@@ -10,5 +10,5 @@ output "function_app_default_hostname" {
 
 output "storage_account_name" {
   description = "The storage account used by the Function App"
-  value       = azurerm_storage_account.this.name
+  value       = var.storage_account_name
 }
