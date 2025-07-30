@@ -74,9 +74,3 @@ variable "tags" {
   description = "Tags to apply to resources"
   type        = map(string)
 }
-
-variable "storage_account_access_identity_based" {
-  description = "If the storage account requires identity-based access"
-  type        = bool
-  default     = true
-}

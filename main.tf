@@ -1,15 +1,5 @@
 
 
-# Conditional Role Assignment for identity-based access
-resource "azurerm_role_assignment" "function_storage_contributor" {
-  count                = var.storage_account_access_identity_based ? 1 : 0
-  principal_id         = coalesce(
-    azurerm_linux_function_app.this[0].identity[0].principal_id,
-    azurerm_windows_function_app.this[0].identity[0].principal_id
-  )
-  role_definition_name = "Storage Blob Data Contributor"
-  scope                = data.azurerm_storage_account.this.id
-}
 
 resource "azurerm_service_plan" "this" {
   name                = "${var.service_plan_name}-${var.environment}"
@@ -28,7 +18,6 @@ resource "azurerm_linux_function_app" "this" {
   resource_group_name        = var.resource_group_name
   service_plan_id            = azurerm_service_plan.this.id
   storage_account_name       = var.storage_account_name
-  storage_account_access_key = var.storage_account_access_identity_based ? null : data.azurerm_storage_account.this.primary_access_key
 
   site_config {
     application_stack {
@@ -69,7 +58,6 @@ resource "azurerm_windows_function_app" "this" {
   resource_group_name        = var.resource_group_name
   service_plan_id            = azurerm_service_plan.this.id
   storage_account_name       = var.storage_account_name
-  storage_account_access_key = var.storage_account_access_identity_based ? null : data.azurerm_storage_account.this.primary_access_key
 
   site_config {
     application_stack {
