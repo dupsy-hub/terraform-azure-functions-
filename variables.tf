@@ -24,11 +24,6 @@ variable "storage_account_name" {
   type        = string
 }
 
-variable "storage_account_primary_access_key" {
-  description = "stroage account access key"
-  type = string
-}
-
 variable "service_plan_name" {
   description = "Name of the App Service Plan"
   type        = string
@@ -78,4 +73,10 @@ variable "connection_strings" {
 variable "tags" {
   description = "Tags to apply to resources"
   type        = map(string)
+}
+
+variable "storage_account_access_identity_based" {
+  description = "If the storage account requires identity-based access"
+  type        = bool
+  default     = true
 }
