@@ -46,16 +46,6 @@ variable "os_type" {
   default     = "Linux"
 }
 
-variable "account_tier" {
-  description = "Account tier"
-  type = string
-  default = "Standard"
-}
-
-variable "account_replication_type" {
-  type = string
-  default = "LRS"
-}
 
 variable "runtime" {
   description = "Runtime for the Function App (e.g., node, python)"
