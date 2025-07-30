@@ -59,9 +59,6 @@ resource "azurerm_linux_function_app" "this" {
 
   tags = var.tags
 
-  depends_on = [
-    azurerm_role_assignment.function_storage_contributor
-  ]
 }
 
 # Windows Function App
@@ -102,7 +99,4 @@ resource "azurerm_windows_function_app" "this" {
 
   tags = var.tags
 
-  depends_on = [
-    azurerm_role_assignment.function_storage_contributor
-  ]
 }
