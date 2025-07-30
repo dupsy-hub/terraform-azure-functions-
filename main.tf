@@ -1,4 +1,5 @@
 
+
 # Conditional Role Assignment for identity-based access
 resource "azurerm_role_assignment" "function_storage_contributor" {
   count                = var.storage_account_access_identity_based ? 1 : 0
@@ -58,9 +59,9 @@ resource "azurerm_linux_function_app" "this" {
 
   tags = var.tags
 
-  depends_on = var.storage_account_access_identity_based ? [
+  depends_on = [
     azurerm_role_assignment.function_storage_contributor
-  ] : []
+  ]
 }
 
 # Windows Function App
@@ -101,7 +102,7 @@ resource "azurerm_windows_function_app" "this" {
 
   tags = var.tags
 
-  depends_on = var.storage_account_access_identity_based ? [
+  depends_on = [
     azurerm_role_assignment.function_storage_contributor
-  ] : []
+  ]
 }
