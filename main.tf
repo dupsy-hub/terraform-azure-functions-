@@ -1,22 +1,11 @@
 
-
-
-resource "azurerm_service_plan" "this" {
-  name                = "${var.service_plan_name}-${var.environment}"
-  resource_group_name = var.resource_group_name
-  location            = var.location
-  os_type             = var.os_type
-  sku_name            = var.sku_name
-  tags                = var.tags
-}
-
 # Linux Function App
 resource "azurerm_linux_function_app" "this" {
   count                      = var.os_type == "Linux" ? 1 : 0
   name                       = "${var.function_app_name}-${var.environment}"
   location                   = var.location
   resource_group_name        = var.resource_group_name
-  service_plan_id            = azurerm_service_plan.this.id
+  service_plan_id            = data.azurerm_service_plan.this.id
   storage_account_name       = var.storage_account_name
 
   site_config {
@@ -56,7 +45,7 @@ resource "azurerm_windows_function_app" "this" {
   name                       = "${var.function_app_name}-${var.environment}"
   location                   = var.location
   resource_group_name        = var.resource_group_name
-  service_plan_id            = azurerm_service_plan.this.id
+  service_plan_id            = data.azurerm_service_plan.this.id
   storage_account_name       = var.storage_account_name
 
   site_config {

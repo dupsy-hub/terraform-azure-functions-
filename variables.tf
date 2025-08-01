@@ -29,12 +29,6 @@ variable "service_plan_name" {
   type        = string
 }
 
-variable "sku_name" {
-  description = "SKU for the App Service Plan (Y1 = Consumption Plan)"
-  type        = string
-  default     = "Y1"
-}
-
 variable "os_type" {
   description = "OS type (Linux or Windows)"
   type        = string
