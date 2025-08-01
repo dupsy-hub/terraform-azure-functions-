@@ -9,7 +9,6 @@ module "function_app" {
    service_plan_name        = "service-plan"
    function_app_name        = "myapp-func"
    storage_account_name     = "funcstoracc001"
-   sku_name                 = "S1"
    os_type                  = "Linux"
    runtime                  = "node"
    runtime_version          = "18"
