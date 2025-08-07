@@ -5,7 +5,7 @@ resource "azurerm_linux_function_app" "this" {
   name                       = "${var.function_app_name}-${var.environment}"
   location                   = var.location
   resource_group_name        = var.resource_group_name
-  service_plan_id            = data.azurerm_service_plan.this.id
+  service_plan_id            = var.service_plan_id
   storage_account_name       = var.storage_account_name
 
   site_config {
@@ -45,7 +45,7 @@ resource "azurerm_windows_function_app" "this" {
   name                       = "${var.function_app_name}-${var.environment}"
   location                   = var.location
   resource_group_name        = var.resource_group_name
-  service_plan_id            = data.azurerm_service_plan.this.id
+  service_plan_id            = var.service_plan_id
   storage_account_name       = var.storage_account_name
 
   site_config {

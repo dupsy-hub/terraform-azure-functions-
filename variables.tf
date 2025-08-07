@@ -24,7 +24,7 @@ variable "storage_account_name" {
   type        = string
 }
 
-variable "service_plan_name" {
+variable "service_plan_id" {
   description = "Name of the App Service Plan"
   type        = string
 }
